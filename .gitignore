@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tooling
+.DS_Store
+*.log
+
+# Local outputs
+output/
+!output/.gitkeep
+*.mp3
+*.wav
+*.mp4
+*.tmp.wav
+
+# IDE
+.vscode/
+.idea/

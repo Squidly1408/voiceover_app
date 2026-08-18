@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceover"
+version = "0.1.0"
+description = "Generate narrated audio from timestamped video scripts using Microsoft Edge neural voices."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Voiceover contributors" }
+]
+keywords = ["audio", "tts", "edge-tts", "ffmpeg", "narration", "voiceover"]
+dependencies = [
+  "edge-tts>=6.1.0",
+  "pydub>=0.25.1",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Sound/Audio",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-username/voiceover"
+Repository = "https://github.com/your-username/voiceover"
+Issues = "https://github.com/your-username/voiceover/issues"
+
+[project.scripts]
+voiceover = "app:main"
+
+[tool.setuptools]
+py-modules = ["app", "audio_assembler", "script_parser", "tts_engine"]

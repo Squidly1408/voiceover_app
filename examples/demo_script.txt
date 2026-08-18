@@ -1,0 +1,148 @@
+I Built My Own Image-to-SVG Tracing Tool — Traceboard
+[0:00–0:20] Hook
+
+[SCREEN: Show an image → quickly trace it → hide the original → reveal the SVG]
+
+I built my own tool that can turn images into clean vector graphics.
+
+It's called Traceboard.
+
+You can upload an image, trace it with actual vector drawing tools, and export the result as an SVG — completely inside your browser.
+
+No account, no backend, and your image never leaves your computer.
+
+And I built the whole thing using plain HTML, CSS and JavaScript.
+
+[TITLE CARD: TRACEBOARD]
+
+[0:20–0:50] Why I Built It
+
+[SCREEN: Open Traceboard website and drag an image onto the canvas]
+
+The idea came from wanting a really simple way to turn images, logos and sketches into SVGs.
+
+I didn't want to open a massive design program just because I needed to trace one image.
+
+So I decided to build my own.
+
+You just drag an image into Traceboard, adjust the reference opacity, and start tracing.
+
+And because the image is only being used as a reference, it isn't included in the final SVG.
+
+[0:50–1:30] The Pen & Pencil Tools
+
+[SCREEN: Select Pen tool]
+
+The main feature is the Pen tool.
+
+Clicking creates straight corners...
+
+[PLACE A FEW POINTS]
+
+but clicking and dragging creates actual Bezier curves.
+
+[CREATE CURVE]
+
+You can keep building the path and click the first anchor again to close the shape.
+
+So rather than approximating everything with straight lines, you can properly trace curved logos and artwork.
+
+[SWITCH TO PENCIL]
+
+There's also a Pencil tool.
+
+Instead of placing every anchor yourself, you just draw freehand.
+
+When you release, Traceboard automatically simplifies and smooths what you drew into a cleaner vector path.
+
+[1:30–1:55] Auto-Trace
+
+[SCREEN: Load a more complicated image → Auto-trace]
+
+And if you don't want to start completely from scratch, there's Auto-trace.
+
+One click gives you an automatically vectorised version of the reference image.
+
+It's not really meant to replace manual tracing.
+
+Instead, it gives you a starting point that you can then edit and clean up yourself.
+
+[1:55–2:30] The Interesting Part
+
+[SCREEN: Draw large circle → smaller circle on top]
+
+One of the more interesting problems I had to solve was overlapping shapes.
+
+Say I want to make a ring.
+
+I've got one large circle and then another circle inside it.
+
+But I don't want the middle to just be another coloured shape — I want it to actually be transparent.
+
+So Traceboard has what I call layer-aware fills.
+
+[SHOW HOLE BEING CREATED]
+
+When one shape overlaps another, the shape on top can punch a hole through the one underneath.
+
+That means rings, cutouts and more complicated nested shapes work without manually doing path subtraction.
+
+Getting this working properly was probably one of my favourite parts of building Traceboard.
+
+[2:30–2:55] Editing
+
+[SCREEN: Select different paths]
+
+Once you've created your paths, you can switch to the Select tool.
+
+From here, you can move individual paths around, delete them, change their stroke width, stroke colour, fill colour, or switch between open and closed paths.
+
+There's also undo, zooming, panning and keyboard shortcuts for most of the main tools.
+
+So it actually starts feeling like a small vector editor rather than just a tracing demo.
+
+[2:55–3:20] Exporting
+
+[SCREEN: Finished traced image → click Export SVG]
+
+And when you're finished, you can export everything as a clean SVG.
+
+Or you can copy the SVG markup directly to your clipboard.
+
+[SCREEN: Open SVG / paste into code editor]
+
+There's nothing Traceboard-specific inside the exported file.
+
+It's just a normal SVG that you can open in other software, put on a website, or use in another project.
+
+[3:20–3:40] How It's Built
+
+[SCREEN: Quickly show GitHub repository]
+
+And one thing I really like about this project is how simple the actual structure is.
+
+There's no React, no framework, no backend and no build system.
+
+It's basically HTML, CSS and JavaScript using native SVG and the Pointer Events API.
+
+It's also installable as a PWA, so you can run it more like a normal desktop application.
+
+[3:40–4:00] Outro
+
+[SCREEN: Montage of Traceboard + finished SVGs]
+
+So that's Traceboard — my browser-based image-to-SVG tracing tool.
+
+You can try it yourself right now, and I've also made the source code available on my GitHub.
+
+I'll put both links in the description.
+
+If you want to see more of the software projects I'm building, subscribe.
+
+Thanks for watching.
+
+[END CARD]
+
+TRACEBOARD
+Image → Trace → SVG
+Built with HTML + CSS + JavaScript

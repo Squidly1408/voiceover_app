@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate syntax
+        run: |
+          python -m compileall app.py script_parser.py audio_assembler.py tts_engine.py
+
+      - name: Run a smoke test on the parser
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from app import read_script_text
+          from script_parser import parse_script
+
+          blocks = parse_script(read_script_text(Path('examples/demo_script.txt')), include_captions=False)
+          assert len(blocks) > 0, 'No script blocks were parsed'
+          spoken = sum(1 for b in blocks if b.narration_text)
+          assert spoken > 0, 'No spoken narration detected'
+          print(f'Parsed {len(blocks)} blocks; {spoken} spoken blocks')
+          PY
